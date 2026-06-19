@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/customer/dashboard">Dashboard</a>
+        <a href="/customer/viewdistributors">View Distributors</a>
+        <a href="/customer/mybookings">My Bookings</a>
+        <a href="/customer/givefeedback">Give Feedback</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="container">
+        <h2>My Bookings</h2>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>FUEL TYPE</th>
+                    <th>QUANTITY</th>
+                    <th>PRICE</th>
+                    <th>PIN CODE</th>
+                    <th>ADDRESS</th>
+                    <th>MODE OF PAYMENT</th>
+                    <th>STATUS</th>
+                    <th>DIST NAME</th>
+                    <th>EMAIL</th>
+                    <th>PHONE</th>
+                    <th>ADDRESS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ b.fuel_type }}</td>
+                    <td>{{ b.quantity }}</td>
+                    <td>₹ {{ b.total_amount }}</td>
+                    <td>{{ b.delivery_pincode }}</td>
+                    <td>{{ b.delivery_address }}</td>
+                    <td>{{ b.mode_of_payment }}</td>
+                    <td class="status-{{ b.status }}">{{ b.status }}</td>
+                    <td>{{ b.dist_name }}</td>
+                    <td>{{ b.dist_email }}</td>
+                    <td>{{ b.dist_phone }}</td>
+                    <td>{{ b.dist_address }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

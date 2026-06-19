@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Fuel Prices</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/distributor/dashboard">Dashboard</a>
+        <a href="/distributor/addfuelprice">Add Fuel Price</a>
+        <a href="/distributor/viewfuelprices">View Fuel Price</a>
+        <a href="/distributor/viewbookings">View Bookings</a>
+        <a href="/distributor/viewrevenue">View Revenue</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="container">
+        <h2>Current Fuel Prices</h2>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>FUEL TYPE</th>
+                    <th>PRICE (per liter)</th>
+                    <th>LAST UPDATED</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in prices %}
+                <tr>
+                    <td>{{ p.fuel_type }}</td>
+                    <td>₹ {{ p.price }}</td>
+                    <td>{{ p.updated_at }}</td>
+                    <td><a href="/distributor/updateprice/{{ p.id }}" class="btn-edit">UPDATE</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Feedbacks</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+        <a href="/viewfeedbacks">View Feedbacks</a>
+        <a href="/about">About Us</a>
+    </div>
+    
+    <div class="container">
+        <h2>Customer Feedback</h2>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>USER NAME</th>
+                    <th>EMAIL</th>
+                    <th>RATING</th>
+                    <th>COMMENT</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in feedbacks %}
+                <tr>
+                    <td>{{ f.name }}</td>
+                    <td>{{ f.email }}</td>
+                    <td>
+                        {% for i in range(f.rating) %}⭐{% endfor %}
+                    </td>
+                    <td>{{ f.comment }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+    </div>
+</body>
+</html>

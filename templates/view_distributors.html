@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Distributors</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/customer/dashboard">Dashboard</a>
+        <a href="/customer/viewdistributors">View Distributors</a>
+        <a href="/customer/mybookings">My Bookings</a>
+        <a href="/customer/givefeedback">Give Feedback</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="container">
+        <h2>Search Distributor by Pincode</h2>
+        
+        <form method="POST" class="search-form">
+            <input type="text" name="pincode" placeholder="Enter Pincode" maxlength="6">
+            <button type="submit" class="btn-search">Search</button>
+            <a href="/customer/viewdistributors" class="btn-reset">Reset</a>
+        </form>
+        
+        {% for d in distributors %}
+        <div class="distributor-card">
+            <h3>{{ d.name }}</h3>
+            <p>Email: {{ d.email }}</p>
+            <p>Phone: {{ d.phone }}</p>
+            <p>City: {{ d.city }}</p>
+            <p>Pincode: {{ d.pincode }}</p>
+            <p>Address: {{ d.address }}</p>
+            <a href="/customer/bookfuel/{{ d.id }}" class="btn-book">BOOK FUEL</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

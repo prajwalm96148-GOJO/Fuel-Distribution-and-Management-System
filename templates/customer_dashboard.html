@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/customer/dashboard">Dashboard</a>
+        <a href="/customer/viewdistributors">View Distributors</a>
+        <a href="/customer/mybookings">My Bookings</a>
+        <a href="/customer/givefeedback">Give Feedback</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="dashboard-container">
+        <h2>Welcome, {{ session.user_name }}!</h2>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="dashboard-cards">
+            <div class="card">
+                <h3>Find Distributors</h3>
+                <p>Search for fuel distributors near you</p>
+                <a href="/customer/viewdistributors" class="btn-card">Search</a>
+            </div>
+            <div class="card">
+                <h3>My Bookings</h3>
+                <p>Track your fuel orders</p>
+                <a href="/customer/mybookings" class="btn-card">View Orders</a>
+            </div>
+            <div class="card">
+                <h3>Give Feedback</h3>
+                <p>Share your experience</p>
+                <a href="/customer/givefeedback" class="btn-card">Feedback</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

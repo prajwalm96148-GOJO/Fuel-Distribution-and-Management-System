@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributor Dashboard</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/distributor/dashboard">Dashboard</a>
+        <a href="/distributor/addfuelprice">Add Fuel Price</a>
+        <a href="/distributor/viewfuelprices">View Fuel Price</a>
+        <a href="/distributor/viewbookings">View Bookings</a>
+        <a href="/distributor/viewrevenue">View Revenue</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="dashboard-container">
+        <h2>Welcome, {{ session.user_name }}!</h2>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="dashboard-cards">
+            <div class="card">
+                <h3>Fuel Price Management</h3>
+                <p>Add and update fuel prices</p>
+                <a href="/distributor/addfuelprice" class="btn-card">Manage Prices</a>
+            </div>
+            <div class="card">
+                <h3>View Bookings</h3>
+                <p>Manage customer fuel orders</p>
+                <a href="/distributor/viewbookings" class="btn-card">View Orders</a>
+            </div>
+            <div class="card">
+                <h3>Revenue Report</h3>
+                <p>Track your earnings</p>
+                <a href="/distributor/viewrevenue" class="btn-card">View Revenue</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

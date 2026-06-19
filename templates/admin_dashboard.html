@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/adddistributor">Add Distributor</a>
+        <a href="/admin/viewcustomers">View Customers</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="dashboard-container">
+        <h2>DISTRIBUTORS</h2>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>NAME</th>
+                    <th>EMAIL</th>
+                    <th>PHONE</th>
+                    <th>CITY</th>
+                    <th>PIN</th>
+                    <th>ADDRESS</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in distributors %}
+                <tr>
+                    <td>{{ d.name }}</td>
+                    <td>{{ d.email }}</td>
+                    <td>{{ d.phone }}</td>
+                    <td>{{ d.city }}</td>
+                    <td>{{ d.pincode }}</td>
+                    <td>{{ d.address }}</td>
+                    <td><a href="/admin/deletedistributor/{{ d.id }}" class="btn-delete" onclick="return confirm('Delete distributor?')">DELETE</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="action-buttons">
+            <a href="/admin/adddistributor" class="btn-action">Add Distributor</a>
+            <a href="/admin/viewcustomers" class="btn-action">View Customers</a>
+            <a href="/logout" class="btn-action">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

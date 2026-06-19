@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Fuel Price</title>
+    <link href="../static/css/style.css" rel="stylesheet">
+    <script type="text/javascript" src="../static/js/validations.js"></script>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/distributor/dashboard">Dashboard</a>
+        <a href="/distributor/addfuelprice">Add Fuel Price</a>
+        <a href="/distributor/viewfuelprices">View Fuel Price</a>
+        <a href="/distributor/viewbookings">View Bookings</a>
+        <a href="/distributor/viewrevenue">View Revenue</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="form-container">
+        <h2>Add Fuel Price</h2>
+        
+        <form action="/distributor/addfuelprice" method="POST" onsubmit="return validateFuelPriceForm()">
+            <div class="form-group">
+                <label>Fuel Type</label>
+                <select name="fuel_type" required>
+                    <option value="PETROL">PETROL</option>
+                    <option value="DIESEL">DIESEL</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Price (per liter)</label>
+                <input type="number" name="price" step="0.01" required>
+            </div>
+            
+            <button type="submit" class="btn-submit">Add Fuel Price</button>
+        </form>
+        
+        <div class="action-links">
+            <a href="/distributor/viewfuelprices">View Fuel Price</a>
+            <a href="/distributor/viewbookings">View Bookings</a>
+            <a href="/distributor/viewrevenue">View Revenue</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

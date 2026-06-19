@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Fuel</title>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <script type="text/javascript" src="{{ url_for('static', filename='js/validations.js') }}"></script>
+    <script>
+        function calculateTotal() {
+            var fuelTypeSelect = document.getElementById('fuel_type');
+            if (!fuelTypeSelect) return;
+            
+            var fuelType = fuelTypeSelect.value;
+            var quantity = parseFloat(document.getElementById('quantity').value) || 0;
+            
+            if (fuelType && quantity > 0) {
+                fetch('/getprice/' + fuelType)
+                    .then(response => response.json())
+                    .then(data => {
+                        var price = parseFloat(data.price);
+                        var total = quantity * price;
+                        document.getElementById('total_price').innerHTML = 'Total: ₹ ' + total.toFixed(2);
+                        document.getElementById('total_amount').value = total.toFixed(2);
+                        document.getElementById('price_per_liter').value = '₹ ' + price.toFixed(2) + '/liter';
+                    })
+                    .catch(error => console.log('Error:', error));
+            } else {
+                document.getElementById('total_price').innerHTML = 'Total: ₹ 0';
+                document.getElementById('total_amount').value = 0;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            var today = new Date().toISOString().split('T')[0];
+            var dateField = document.querySelector('input[name="date"]');
+            if (dateField) {
+                dateField.value = today;
+            }
+            setTimeout(calculateTotal, 100);
+        });
+    </script>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/customer/dashboard">Dashboard</a>
+        <a href="/customer/viewdistributors">View Distributors</a>
+        <a href="/customer/mybookings">My Bookings</a>
+        <a href="/customer/givefeedback">Give Feedback</a>
+        <a href="/logout">Logout</a>
+    </div>
+    
+    <div class="form-container">
+        <h2>Book Fuel from {{ distributor.name }}</h2>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form action="/customer/bookfuel/{{ distributor.id }}" method="POST" onsubmit="return validateBookingForm()">
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" name="date" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Fuel Type</label>
+                <select name="fuel_type" id="fuel_type" onchange="calculateTotal()" required>
+                    {% for fuel in fuel_prices %}
+                    <option value="{{ fuel.fuel_type }}">{{ fuel.fuel_type }} - ₹{{ "%.2f"|format(fuel.price) }}/liter</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Number of Liters</label>
+                <input type="number" name="quantity" id="quantity" step="0.1" onkeyup="calculateTotal()" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Price per liter</label>
+                <input type="text" id="price_per_liter" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Delivery Pin Code</label>
+                <input type="text" name="delivery_pincode" id="delivery_pincode" maxlength="6" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Address & Landmark</label>
+                <textarea name="delivery_address" id="delivery_address" rows="3" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Mode Of Payment</label>
+                <select name="mode_of_payment" id="mode_of_payment" required>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                    <option value="Net Banking">Net Banking</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label id="total_price">Total: ₹ 0</label>
+                <input type="hidden" name="total_amount" id="total_amount">
+            </div>
+            
+            <button type="submit" class="btn-submit">Proceed to Payment</button>
+        </form>
+    </div>
+</body>
+</html>
